@@ -1,7 +1,46 @@
-import React from 'react';
+import React, { useState } from 'react';
+import emailjs from '@emailjs/browser';
 import './Contact.css';
 
+const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+const TEMPLATE_CONTATO = import.meta.env.VITE_EMAILJS_TEMPLATE_CONTATO;
+const TEMPLATE_RESPOSTA = import.meta.env.VITE_EMAILJS_TEMPLATE_RESPOSTA;
+const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
 const Contact = ({ id }) => {
+
+  const [status, setStatus] = useState('parado');
+
+  const enviarMensagem = async (evento) => {
+    evento.preventDefault();
+
+    const formulario = evento.target;
+    const dados = Object.fromEntries(new FormData(formulario));
+
+    setStatus('enviando');
+
+    try {
+      await emailjs.send(SERVICE_ID, TEMPLATE_CONTATO, dados, {
+        publicKey: PUBLIC_KEY,
+      });
+
+      setStatus('enviado');
+      formulario.reset();
+    } catch (erro) {
+      console.error('Falha ao enviar a mensagem:', erro);
+      setStatus('erro');
+      return;
+    }
+
+    try {
+      await emailjs.send(SERVICE_ID, TEMPLATE_RESPOSTA, dados, {
+        publicKey: PUBLIC_KEY,
+      });
+    } catch (erro) {
+      console.error('Mensagem entregue, mas a confirmação não saiu:', erro);
+    }
+  };
+
   return (
     <div id={id} className='container-contact'>
 
@@ -11,8 +50,7 @@ const Contact = ({ id }) => {
 
         <form
           className="formulario"
-          action="https://formsubmit.co/walmirlima046@gmail.com"
-          method="POST"
+          onSubmit={enviarMensagem}
         >
 
           <h2 className="titulos-form">Nome</h2>
@@ -28,7 +66,7 @@ const Contact = ({ id }) => {
 
           <input
             className='inputs'
-            type="text"
+            type="email"
             name="email"
             required
           />
@@ -41,9 +79,25 @@ const Contact = ({ id }) => {
             required
           ></textarea>
 
-          <button className='enviar-form' type='submit'>
-            Enviar mensagem
+          <button
+            className='enviar-form'
+            type='submit'
+            disabled={status === 'enviando'}
+          >
+            {status === 'enviando' ? 'Enviando...' : 'Enviar mensagem'}
           </button>
+
+          {status === 'enviado' && (
+            <p className='feedback-envio feedback-sucesso'>
+              Mensagem enviada! Confira seu e-mail, enviei uma confirmação.
+            </p>
+          )}
+
+          {status === 'erro' && (
+            <p className='feedback-envio feedback-erro'>
+              Não consegui enviar agora. Me chame direto em walmirlima.dev@gmail.com.
+            </p>
+          )}
 
         </form>
 

@@ -208,3 +208,31 @@
     padding: 0 15px;
   }
 }
+.enviar-form:disabled {
+  cursor: progress;
+  opacity: 0.6;
+  transform: none;
+}
+
+.feedback-envio {
+  width: 100%;
+  max-width: 580px;
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.feedback-sucesso {
+  color: #BBC6FF;
+  background-color: #121b42;
+  border: 1px solid #BBC6FF;
+}
+
+.feedback-erro {
+  color: #F2F5FF;
+  background-color: #121b42;
+  border: 1px solid #48DCFD;
+}
