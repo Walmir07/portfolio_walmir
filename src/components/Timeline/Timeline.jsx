@@ -8,12 +8,12 @@ export function Timeline() {
 
         {/* ITEM 1 */}
 
-        <div className="timeline-item">
+        <div className="timeline-item revelar de-esquerda">
 
           <div className="timeline-top has-line">
             <h3>Técnico em informática</h3>
-            <span>
-                <img className='icons' src='localization.png' alt='Logo de localização'></img>
+            <span className="local">
+                <img className='icons' src='/localization.png' alt='Logo de localização' loading="lazy"></img>
                 IFPB - Campus Esperança
             </span>
             <small>(Educação)</small>
@@ -29,7 +29,7 @@ export function Timeline() {
 
         {/* ITEM 2 */}
 
-        <div className="timeline-item">
+        <div className="timeline-item revelar de-esquerda atraso-1">
 
           <div className="timeline-top">
             <p>Set 2025 - Dez 2028</p>
@@ -39,8 +39,8 @@ export function Timeline() {
 
           <div className="timeline-bottom has-line">
             <h3>Tecnólogo em Análise e Desenv. de Sistemas</h3>
-            <span>
-                <img className='icons' src='localization.png' alt='Logo de localização'></img>
+            <span className="local">
+                <img className='icons' src='/localization.png' alt='Logo de localização' loading="lazy"></img>
                 IFPB - Campus Esperança
             </span>
             <small>(Educação)</small>
@@ -50,11 +50,11 @@ export function Timeline() {
 
         {/* ITEM 3 */}
 
-        <div className="timeline-item">
+        <div className="timeline-item revelar de-esquerda atraso-2">
 
           <div className="timeline-top has-line"><h3>Desenvolvedor Fullstack</h3>
-            <span>
-                <img className='icons' src='building.png' alt='Logo de prédio'></img>
+            <span className="local">
+                <img className='icons' src='/building.png' alt='Logo de prédio' loading="lazy"></img>
                 Codexity
             </span>
             <small>(Carreira)</small>

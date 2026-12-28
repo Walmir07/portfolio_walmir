@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import './Contact.css';
+import { useRevelar } from '../../hooks/useRevelar.js';
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const TEMPLATE_CONTATO = import.meta.env.VITE_EMAILJS_TEMPLATE_CONTATO;
@@ -9,6 +10,7 @@ const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
 const Contact = ({ id }) => {
 
+  const refSecao = useRevelar();
   const [status, setStatus] = useState('parado');
 
   const enviarMensagem = async (evento) => {
@@ -42,14 +44,14 @@ const Contact = ({ id }) => {
   };
 
   return (
-    <div id={id} className='container-contact'>
+    <div id={id} ref={refSecao} className='container-contact secao'>
 
-      <h1 className='topico'>Contato</h1>
+      <h1 className='topico revelar de-esquerda'>Contato</h1>
 
       <div className="sessoes-cont">
 
         <form
-          className="formulario"
+          className="formulario revelar de-esquerda"
           onSubmit={enviarMensagem}
         >
 
@@ -101,7 +103,7 @@ const Contact = ({ id }) => {
 
         </form>
 
-        <div className="sessao-contatos">
+        <div className="sessao-contatos revelar de-direita atraso-1">
 
           <h2 className="titulos-form">Email</h2>
 

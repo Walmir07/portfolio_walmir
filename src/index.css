@@ -1,58 +1,180 @@
 :root {
-  font-family: Georgia, 'Times New Roman', Times, serif;
+  /* Cores */
+  --cor-fundo: #000000;
+  --cor-superficie: #070B1B;
+  --cor-superficie-alta: #121B42;
+  --cor-destaque: #BBC6FF;
+  --cor-destaque-forte: #A7B8FF;
+  --cor-acento: #48DCFD;
+  --cor-texto: #F2F5FF;
+  --cor-texto-suave: #B3B3B3;
+  --cor-texto-fraco: #8F8F8F;
+  --cor-borda: rgba(187, 198, 255, 0.22);
+  --cor-brilho: rgba(167, 184, 255, 0.28);
+  --cor-brilho-fraco: rgba(167, 184, 255, 0.14);
+
+  /* Tipografia fluida: encolhe em telas pequenas, nunca cresce */
+  --fs-nome: clamp(2.25rem, 1.15rem + 4.6vw, 4.375rem);
+  --fs-animacao: clamp(1.25rem, 0.8rem + 1.9vw, 2.5rem);
+  --fs-topico: clamp(1.75rem, 1.25rem + 2.1vw, 2.5rem);
+  --fs-projeto: clamp(1.5rem, 1.15rem + 1.5vw, 2.1875rem);
+  --fs-corpo: clamp(1rem, 0.95rem + 0.25vw, 1.25rem);
+  --fs-corpo-sm: clamp(0.9375rem, 0.9rem + 0.2vw, 1.125rem);
+  --fs-mini: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem);
+
+  /* Espaçamento */
+  --esp-secao: clamp(3.5rem, 2rem + 6vw, 7rem);
+  --esp-borda-tela: clamp(1.25rem, 5vw, 6.25rem);
+  --largura-conteudo: 1320px;
+
+  /* Formas e movimento */
+  --raio: 12px;
+  --raio-grande: 16px;
+  --curva: cubic-bezier(0.22, 0.65, 0.3, 1);
+  --curva-traco: cubic-bezier(0.65, 0, 0.35, 1);
+  --transicao: 0.35s var(--curva);
+  --transicao-lenta: 0.7s var(--curva);
+
+  color-scheme: dark;
 }
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  color: #FFFFFF;
 }
 
-html, body {
-  display: flex;
-  background-color: #000000;
+html {
+  scroll-padding-top: 90px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
   width: 100%;
-  font-family: "inter", "sans-serif";
-  color: #b3b3b3;
+  min-height: 100vh;
+  background-color: var(--cor-fundo);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--cor-texto);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cor-acento);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.telas {
+  width: 100%;
+}
+
+.secao {
+  width: 100%;
+  max-width: var(--largura-conteudo);
+  margin: 0 auto;
+  padding-inline: var(--esp-borda-tela);
 }
 
 .topico {
-  font-size: 40px;
-  color: #BBC6FF;
-  margin: 30px 0 30px 0;
+  font-size: var(--fs-topico);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cor-destaque);
+  margin-bottom: clamp(1.25rem, 0.8rem + 1.6vw, 2rem);
 }
 
 .paragrafo-padrao {
-  font-size: 25px;
-  margin: 20px 0 20px 0;
-  word-wrap: break-word;
-  white-space: normal;
-  text-align: justify;
+  font-size: var(--fs-corpo);
+  line-height: 1.75;
+  color: var(--cor-texto);
+  max-width: 72ch;
+  overflow-wrap: break-word;
 }
 
-/*    Responsividade     */
+.paragrafo-padrao + .paragrafo-padrao {
+  margin-top: 1.25rem;
+}
 
-/* Notebooks e telas médias */
-@media (max-width: 1199px) {
-  .paragrafo-padrao{
-    font-size: 22px;
+.paragrafo-padrao,
+.paragrafo-home,
+.descricao {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+  /* Melhora a ultima linha onde o navegador suporta */
+  text-wrap: pretty;
+}
+
+.revelar {
+  opacity: 0;
+  transition:
+    opacity 0.6s var(--curva),
+    transform 0.75s var(--curva);
+}
+
+.revelar.de-esquerda {
+  transform: translate3d(-38px, 0, 0);
+}
+
+.revelar.de-direita {
+  transform: translate3d(38px, 0, 0);
+}
+
+.revelar.de-baixo {
+  transform: translate3d(0, 26px, 0);
+}
+
+.revelado {
+  opacity: 1;
+  transform: none;
+}
+
+.atraso-1 { transition-delay: 0.08s; }
+.atraso-2 { transition-delay: 0.16s; }
+.atraso-3 { transition-delay: 0.24s; }
+.atraso-4 { transition-delay: 0.32s; }
+
+@media (max-width: 991px) {
+  .revelar.de-esquerda,
+  .revelar.de-direita {
+    transform: translate3d(0, 22px, 0);
   }
 }
-  
-/* Tablets */
-@media (max-width: 991px) {
 
-}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
 
-/* Celulares grandes */
-@media (max-width: 767px) {
-    
-}
-
-/* Celulares pequenos */
-@media (max-width: 575px) {
-  .topico{
-    font-size: 50px;
+  .revelar {
+    opacity: 1;
+    transform: none;
   }
 }

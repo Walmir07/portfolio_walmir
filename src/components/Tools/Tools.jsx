@@ -5,7 +5,7 @@ const Tools = ({ link, alt, name }) => {
   return (
     <div className='tools'>
         <p className="nome-ferramenta">{name}</p>
-        <img className="logo-ferramenta" src={link} alt={alt}></img>
+        <img className="logo-ferramenta" src={link} alt={alt} loading="lazy"></img>
     </div>
   )
 }

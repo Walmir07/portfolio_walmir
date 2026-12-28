@@ -1,37 +1,46 @@
 .downloadCV {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    background-color: #070B1B;
-    border: 2px solid #BBC6FF;
-    color: #BBC6FF;
-    text-decoration: none;
-    border-radius: 10px;
-    width: 210px;
-    height: 50px;
-    margin: 50px 0;
-    gap: 10px;
-    cursor: pointer;
-    transition:
-        transform 0.45s ease,
-        background-color 0.45s ease,
-        border-color 0.45s ease,
-        box-shadow 0.45s ease,
-        color 0.45s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 52px;
+  padding-inline: 1.5rem;
+  font-size: var(--fs-corpo-sm);
+  font-weight: 600;
+  background-color: var(--cor-superficie);
+  border: 2px solid var(--cor-destaque);
+  border-radius: var(--raio);
+  color: var(--cor-destaque);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--transicao),
+    background-color var(--transicao),
+    border-color var(--transicao),
+    box-shadow var(--transicao),
+    color var(--transicao);
 }
 
 .downloadCV:hover {
-    transform: scale(1.04);
-    background-color: #121b42;
-    border-color: #A7B8FF;
-    box-shadow:
-        0 0 10px rgba(167, 184, 255, 0.28),
-        0 0 24px rgba(167, 184, 255, 0.16);
-    color: #F2F5FF;
+  transform: translateY(-2px);
+  background-color: var(--cor-superficie-alta);
+  border-color: var(--cor-destaque-forte);
+  color: var(--cor-texto);
+  box-shadow:
+    0 0 10px var(--cor-brilho),
+    0 0 24px var(--cor-brilho-fraco);
 }
 
-.logos {
-    height: 20px;
-    width: 20px;
+.downloadCV:active {
+  transform: translateY(0);
+}
+
+.downloadCV .logos {
+  height: 20px;
+  width: 20px;
+  transition: transform var(--transicao);
+}
+
+.downloadCV:hover .logos {
+  transform: translateY(3px);
 }

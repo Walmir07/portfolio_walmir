@@ -1,51 +1,43 @@
 .footer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 70px;
-    width: 100%;
-    margin-top: 30px;
-    border-top: 2px solid white;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem clamp(1rem, 3vw, 2rem);
+  width: 100%;
+  max-width: var(--largura-conteudo);
+  margin: var(--esp-secao) auto 0;
+  padding: clamp(1.5rem, 3vw, 2rem) var(--esp-borda-tela);
+  border-top: 1px solid var(--cor-borda);
 }
 
 .texto-footer {
-    font-size: 15px;
-    margin: 20px;
+  font-size: var(--fs-mini);
+  line-height: 1.6;
+  color: var(--cor-texto-suave);
 }
 
-/*    Responsividade     */
-
-/* Notebooks e telas médias */
-@media (max-width: 1199px) {
-    
-}
-  
-/* Tablets */
-@media (max-width: 991px) {
-    .footer{
-        height: 100px;
-      }
-     .texto-footer{
-        font-size: 18px;
-    }
+.footer-creditos {
+  color: var(--cor-texto-fraco);
 }
 
-/* Celulares grandes */
+.texto-footer a {
+  color: var(--cor-texto-suave);
+  text-decoration: none;
+  border-bottom: 1px solid var(--cor-borda);
+  transition: color var(--transicao), border-color var(--transicao);
+}
+
+.texto-footer a:hover {
+  color: var(--cor-destaque);
+  border-bottom-color: var(--cor-destaque);
+}
+
+/* ---------- Responsividade ---------- */
+
 @media (max-width: 767px) {
-    .footer{
-        height: 100px;
-      }
-     .texto-footer{
-        font-size: 20px;
-    }
-}
-
-/* Celulares pequenos */
-@media (max-width: 575px) {
-  .footer{
-    height: 100px;
-  }
-  .texto-footer{
-    font-size: 20px;
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

@@ -25,3 +25,15 @@ export const tecnologias = [
     { name: "GitHub", link: "github.png", alt:"GitHub"}
 
 ];
+
+export const secoes = [
+
+    { para: "home", rotulo: "Home", deslocamento: 0 },
+
+    { para: "sobre", rotulo: "Sobre", deslocamento: -100 },
+
+    { para: "projetos", rotulo: "Projetos", deslocamento: -100 },
+
+    { para: "contatos", rotulo: "Contato", deslocamento: -100 }
+
+];
